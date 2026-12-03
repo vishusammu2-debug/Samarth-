@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated NUETRON user preferences, language, consent, and sandbox membership status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Google account email" },
+        "preferredLanguageCode": { "type": "string", "description": "Selected language code among 17 Indian languages + English" },
+        "autoDetectLanguage": { "type": "boolean", "description": "Whether automatic language detection is enabled" },
+        "voiceGender": { "type": "string", "enum": ["FEMALE", "MALE"], "description": "Preferred TTS voice profile" },
+        "wakePhraseEnabled": { "type": "boolean", "description": "Hey NUETRON in-app wake detection toggle" },
+        "premiumStatus": { "type": "string", "enum": ["FREE", "SANDBOX_PENDING_VERIFICATION"], "description": "Membership status; server-side gateway verification required to unlock" },
+        "ageConfirmed": { "type": "boolean", "description": "18+ or eligible age confirmation" },
+        "guardianConsentConfirmed": { "type": "boolean", "description": "Guardian consent confirmation when applicable" },
+        "voluntaryInfoConsent": { "type": "boolean", "description": "Explicit opt-in for voluntary research profile" },
+        "voluntaryInfoSummary": { "type": "string", "description": "User-authored voluntary research profile note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguageCode",
+        "autoDetectLanguage",
+        "voiceGender",
+        "wakePhraseEnabled",
+        "premiumStatus",
+        "ageConfirmed",
+        "guardianConsentConfirmed",
+        "voluntaryInfoConsent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "NUETRON Gemini conversation turn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "MODEL"] },
+        "text": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CHAT", "SEARCH", "TRANSLATE", "SUMMARIZE", "STUDY", "CALCULATE", "REMINDER"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "languageCode", "mode", "createdAt"]
+    },
+    "AssistantReminder": {
+      "title": "AssistantReminder",
+      "description": "User-saved reminder created via NUETRON.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "scheduleText": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "scheduleText", "completed", "createdAt", "updatedAt"]
+    },
+    "PaperTrade": {
+      "title": "PaperTrade",
+      "description": "Educational paper trade simulated against timestamped public market quotes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "side": { "type": "string", "enum": ["BUY", "SELL"] },
+        "quantity": { "type": "number" },
+        "entryPriceUsd": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "side", "quantity", "entryPriceUsd", "note", "createdAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Idempotent sandbox UPI payment intent log awaiting backend webhook verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "txType": { "type": "string", "enum": ["UPI_SANDBOX_INTENT", "UPI_QR_SANDBOX"] },
+        "amountInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING_SERVER_VERIFICATION", "CANCELLED", "FAILED"] },
+        "upiApp": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "referenceId", "txType", "amountInr", "status", "upiApp", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Isolated per-user NUETRON profile and settings."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User's NUETRON AI conversation history."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/AssistantReminder" },
+      "description": "User's NUETRON reminders."
+    },
+    "/users/{userId}/paperTrades/{tradeId}": {
+      "schema": { "$ref": "#/entities/PaperTrade" },
+      "description": "User's educational paper trades."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "User's idempotent sandbox UPI payment attempt records."
+    }
+  }
+}

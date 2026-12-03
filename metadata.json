@@ -1,0 +1,6 @@
+{
+  "name": "NUETRON",
+  "description": "Royal luxury futuristic Android AI assistant powered by Gemini AI Logic, Floating Neural Core, voice control, 17 Indian languages, rewards wallet, and UPI checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

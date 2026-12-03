@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nuetron_obsidian">#FF050814</color>
+    <color name="nuetron_navy">#FF0B132B</color>
+    <color name="nuetron_electric_blue">#FF2979FF</color>
+    <color name="nuetron_icy_cyan">#FF38E8FF</color>
+    <color name="nuetron_silver">#FFD7E2F0</color>
+    <color name="nuetron_violet">#FF8B5CF6</color>
+</resources>

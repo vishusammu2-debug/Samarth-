@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">NUETRON</string>
+    <string name="nuetron_tagline">ROYAL FUTURISTIC NEURAL CORE</string>
+    <string name="accessibility_service_label">NUETRON Voice Scroll Assistant</string>
+    <string name="accessibility_service_description">Allows NUETRON to perform user-initiated scroll and navigation gestures when explicitly requested by voice command.</string>
+    <string name="nav_ai">AI</string>
+    <string name="nav_rewards">Rewards</string>
+    <string name="nav_trade">Trade</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_premium">Premium</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="chat_placeholder">Ask NUETRON anything in 17 languages…</string>
+    <string name="send_message">Send message</string>
+    <string name="voice_input">Voice input</string>
+    <string name="floating_core_desc">NUETRON Neural Core</string>
+    <string name="settings_title">NUETRON Settings</string>
+    <string name="profile_title">Account &amp; Profile</string>
+</resources>
